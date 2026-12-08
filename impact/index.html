@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>Aukss | Visuomeninė veikla</title>
+  <meta name="description" content="Aukss visuomeninės iniciatyvos: nevyriausybinė veikla ir LEAN konsultavimas švietimo sektoriuje." />
+  <link rel="canonical" href="https://core.aukss.eu/impact/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="lt_LT" />
+  <meta property="og:title" content="Aukss | Visuomeninė veikla" />
+  <meta property="og:description" content="Praktikoje gimusias idėjas paverčiame produktais, veikimo sistemomis ir ilgalaikio poveikio iniciatyvomis." />
+  <meta property="og:url" content="https://core.aukss.eu/impact/" />
+  <meta name="theme-color" content="#000000" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #000;
+      --fg: #fff;
+      --muted: rgba(255, 255, 255, .68);
+      --soft: rgba(255, 255, 255, .48);
+      --line: rgba(255, 255, 255, .14);
+      --line-strong: rgba(255, 255, 255, .28);
+      --card: rgba(255, 255, 255, .04);
+      --card-hover: rgba(255, 255, 255, .075);
+      --accent: #d3ad39;
+      --radius: 18px;
+      --max: 1040px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(760px 420px at 14% -12%, rgba(211, 173, 57, .11), transparent 64%),
+        var(--bg);
+      color: var(--fg);
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; }
+
+    a:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 4px;
+      border-radius: 6px;
+    }
+
+    .wrap {
+      width: min(var(--max), calc(100% - 40px));
+      margin: 0 auto;
+      padding-bottom: 44px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      min-height: 78px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: .01em;
+      text-decoration: none;
+    }
+
+    .mark {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 5px rgba(211, 173, 57, .11);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .people {
+      display: flex;
+      gap: 8px;
+    }
+
+    .language {
+      display: inline-flex;
+      padding: 3px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .03);
+    }
+
+    .language button {
+      min-width: 38px;
+      padding: 6px 8px;
+      border: 0;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--soft);
+      font: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .language button[aria-pressed="true"] {
+      background: var(--fg);
+      color: var(--bg);
+    }
+
+    .person {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 11px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: color .15s ease, border-color .15s ease, background .15s ease;
+    }
+
+    .person:hover {
+      color: var(--fg);
+      border-color: var(--line-strong);
+      background: var(--card);
+    }
+
+    .person svg {
+      width: 14px;
+      height: 14px;
+      flex: 0 0 auto;
+    }
+
+    .hero {
+      max-width: 860px;
+      padding: 82px 0 58px;
+    }
+
+    .eyebrow {
+      margin: 0 0 18px;
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      max-width: 820px;
+      font-size: clamp(38px, 6.5vw, 66px);
+      font-weight: 500;
+      line-height: 1.08;
+      letter-spacing: -.04em;
+    }
+
+    .lead {
+      max-width: 760px;
+      margin: 26px 0 0;
+      color: var(--muted);
+      font-size: clamp(17px, 2vw, 20px);
+      line-height: 1.7;
+    }
+
+    .principle {
+      margin: 22px 0 0;
+      color: var(--soft);
+      font-size: 14px;
+      letter-spacing: .01em;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      padding-top: 34px;
+      border-top: 1px solid var(--line);
+    }
+
+    @media (min-width: 760px) {
+      .grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    .card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      min-height: 224px;
+      overflow: hidden;
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--card);
+      transition: transform .15s ease, background .15s ease, border-color .15s ease;
+    }
+
+    .card::after {
+      content: "";
+      position: absolute;
+      right: -80px;
+      bottom: -110px;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(211, 173, 57, .07), transparent 68%);
+      pointer-events: none;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: var(--line-strong);
+      background: var(--card-hover);
+    }
+
+    .number {
+      margin-bottom: 30px;
+      color: var(--soft);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: .1em;
+    }
+
+    .title {
+      margin: 0 0 11px;
+      font-size: 19px;
+      font-weight: 500;
+      letter-spacing: -.01em;
+    }
+
+    .desc {
+      max-width: 52ch;
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .cta {
+      align-self: flex-start;
+      margin-top: auto;
+      padding-top: 24px;
+      border-bottom: 1px solid rgba(255, 255, 255, .34);
+      color: var(--fg);
+      font-size: 14px;
+      font-weight: 500;
+      text-decoration: none;
+    }
+
+    .cta:hover { border-color: var(--accent); }
+
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      margin-top: 52px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+      color: var(--soft);
+      font-size: 13px;
+    }
+
+    @media (max-width: 640px) {
+      .wrap { width: min(var(--max), calc(100% - 28px)); }
+
+      .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 16px;
+        padding: 20px 0;
+      }
+
+      .nav-actions {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .people { width: auto; }
+      .person { flex: 1; justify-content: center; }
+
+      .hero { padding: 58px 0 44px; }
+      .grid { padding-top: 24px; }
+      .card { min-height: 0; }
+      .cta { margin-top: 24px; }
+
+      .footer {
+        flex-direction: column;
+        margin-top: 40px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .card, .person { transition: none; }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="wrap">
+    <nav class="topbar" aria-label="Pagrindinė navigacija">
+      <a class="brand" href="/" aria-label="Aukss pradžia">
+        <span class="mark" aria-hidden="true"></span>
+        Aukss
+      </a>
+
+      <div class="nav-actions">
+        <div class="language" aria-label="Kalba">
+          <button id="lang-lt" type="button" aria-pressed="true">LT</button>
+          <button id="lang-en" type="button" aria-pressed="false">EN</button>
+        </div>
+
+        <div class="people" aria-label="Kūrėjai">
+        <a class="person" href="https://www.linkedin.com/in/donatas-auksorius-45664757" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="currentColor" d="M4.98 3.5A2.5 2.5 0 1 1 5 8.5A2.5 2.5 0 0 1 4.98 3.5ZM3.5 9h3v11.5h-3V9Zm7 0h2.9v1.6h.04c.4-.76 1.4-1.56 2.9-1.56 3.1 0 3.7 2.04 3.7 4.7v6.76h-3v-5.99c0-1.43-.02-3.28-2-3.28-2 0-2.3 1.56-2.3 3.17v6.1h-3V9Z"/>
+          </svg>
+          Donatas
+        </a>
+
+        <a class="person" href="https://www.linkedin.com/in/sigita-auksor%C4%97" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="currentColor" d="M4.98 3.5A2.5 2.5 0 1 1 5 8.5A2.5 2.5 0 0 1 4.98 3.5ZM3.5 9h3v11.5h-3V9Zm7 0h2.9v1.6h.04c.4-.76 1.4-1.56 2.9-1.56 3.1 0 3.7 2.04 3.7 4.7v6.76h-3v-5.99c0-1.43-.02-3.28-2-3.28-2 0-2.3 1.56-2.3 3.17v6.1h-3V9Z"/>
+          </svg>
+          Sigita
+        </a>
+        </div>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <a class="person" href="/">← Pagrindinis</a>
+      <p class="eyebrow" style="margin-top:30px">Visuomeninė veikla</p>
+      <h1>Kompetencijos visuomenės labui</h1>
+      <p class="lead">Dalijamės žiniomis ir patirtimi, kad prisidėtume prie ilgalaikių pokyčių.</p>
+    </header>
+    <section class="grid" aria-label="Aukss veiklų kryptys">
+      <article class="card">
+        <span class="number">01 · BENDRUOMENĖ</span>
+        <h2 class="title">Nevyriausybinė veikla</h2>
+        <p class="desc">Kuriame ir vystome visuomenines iniciatyvas, orientuotas į ilgalaikį poveikį bendruomenei.</p>
+        <a class="cta" href="https://www.linkedin.com/company/pilinvestment/posts/?feedView=all" target="_blank" rel="noopener noreferrer">Apie organizaciją ↗</a>
+      </article>
+      <article class="card">
+        <span class="number">02 · ŠVIETIMAS</span>
+        <h2 class="title">LEAN švietimo sektoriuje</h2>
+        <p class="desc">Donatas neatlygintinai konsultuoja LEAN diegimo, valdymo sistemų kūrimo ir nuolatinio tobulinimo klausimais.</p>
+        <p class="principle">Pro Bono · Profesinis konsultavimas</p>
+      </article>
+    </section>
+
+    <footer class="footer">
+      <span>© 2026 Aukss</span>
+      <span>Donatas ir Sigita Auksoriai</span>
+    </footer>
+  </main>
+
+  <script>
+    const coreTranslations = {
+"Visuomeninė veikla": "Social impact",
+"Kompetencijos visuomenės labui": "Expertise for the public good",
+"Dalijamės žiniomis ir patirtimi, kad prisidėtume prie ilgalaikių pokyčių.": "We share knowledge and experience to contribute to lasting change.",
+"01 · BENDRUOMENĖ": "01 · COMMUNITY",
+"Nevyriausybinė veikla": "Non-governmental initiatives",
+"Kuriame ir vystome visuomenines iniciatyvas, orientuotas į ilgalaikį poveikį bendruomenei.": "We create and develop initiatives focused on lasting community impact.",
+"Apie organizaciją ↗": "About the organisation ↗",
+"02 · ŠVIETIMAS": "02 · EDUCATION",
+"LEAN švietimo sektoriuje": "Lean in the education sector",
+"Donatas neatlygintinai konsultuoja LEAN diegimo, valdymo sistemų kūrimo ir nuolatinio tobulinimo klausimais.": "Donatas provides pro bono advice on Lean implementation, management systems and continuous improvement.",
+"Pro Bono · Profesinis konsultavimas": "Pro Bono · Professional advisory",
+"← Pagrindinis": "← Home",
+      "Donato ir Sigitos Auksorių veiklų ekosistema": "The activity ecosystem of Donatas and Sigita Auksoriai",
+      "Nuo praktikoje gimusios idėjos iki veikiančios sistemos ir ilgalaikio poveikio.": "From an idea born in practice to a working system and lasting impact.",
+      "Kuriame produktus, padedame organizacijoms susidėlioti veikimą, testuojame skaitmeninius sprendimus ir investuojame laiką į bendruomenines iniciatyvas.": "We create products, help organizations structure how they work, test digital solutions and invest time in community initiatives.",
+      "Kūrėjai": "Creators",
+      "Kalba": "Language",
+      "Aukss pradžia": "Aukss home",
+      "Aukss veiklų kryptys": "Aukss activity areas",
+      "03 · PRODUKTAI": "03 · PRODUCTS",
+      "AUKSS": "AUKSS",
+      "Iš realių poreikių gimstančios idėjos, kurias kuriame, testuojame ir paverčiame apčiuopiamais produktais.": "Ideas born from real needs that we create, test and turn into tangible products.",
+      "Atrasti produktus →": "Explore products →",
+      "01 · KONSULTACIJOS": "01 · CONSULTING",
+      "Išorinė perspektyva ir struktūruotas pokalbis, kai veikla stringa, problema neaiški arba reikia atsakingai pasirinkti kitą žingsnį.": "An external perspective and a structured conversation when work is stuck, the problem is unclear or the next step requires a considered decision.",
+      "Peržiūrėti konsultacijas →": "Explore consulting →",
+      "04 · BENDRUOMENĖ": "04 · COMMUNITY",
+      "Ilgalaikio poveikio iniciatyvos": "Long-term impact initiatives",
+      "Nuoseklus darbas ten, kur bendruomenės pokytis svarbiau už momentinį rezultatą, o realus poveikis kuriamas mažais žingsniais.": "Consistent work where community change matters more than immediate results and real impact is built through small steps.",
+      "Peržiūrėti iniciatyvą →": "Explore the initiative →",
+      "02 · SKAITMENINIAI SPRENDIMAI": "02 · DIGITAL SOLUTIONS",
+      "Operacinės sistemos, diagnostikos ir nedideli skaitmeniniai prototipai, kurie padeda strategiją paversti valdomu kasdieniu veikimu.": "Operating systems, diagnostics and focused digital prototypes that help turn strategy into manageable daily execution.",
+      "Atrasti Auks Digital →": "Explore Auks Digital →",
+      "Donatas ir Sigita Auksoriai": "Donatas and Sigita Auksoriai"
+    };
+
+    const coreMeta = {
+      lt: {
+        title: "Aukss | Visuomeninė veikla",
+        description: "Aukss visuomeninės iniciatyvos: nevyriausybinė veikla ir LEAN konsultavimas švietimo sektoriuje.",
+        og: "Praktikoje gimusias idėjas paverčiame produktais, veikimo sistemomis ir ilgalaikio poveikio iniciatyvomis."
+      },
+      en: {
+        title: "Aukss | Social impact",
+        description: "Aukss social impact: non-governmental initiatives and pro bono Lean advisory in education.",
+        og: "We turn ideas born in practice into products, operating systems and long-term impact initiatives."
+      }
+    };
+
+    const coreTextNodes = [];
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    while (walker.nextNode()) {
+      const node = walker.currentNode;
+      const normalized = node.nodeValue.replace(/\s+/g, " ").trim();
+      if (coreTranslations[normalized]) coreTextNodes.push({ node, lt: normalized, en: coreTranslations[normalized] });
+    }
+
+    const coreAriaNodes = Array.from(document.querySelectorAll("[aria-label]")).map((element) => ({
+      element,
+      lt: element.getAttribute("aria-label"),
+      en: coreTranslations[element.getAttribute("aria-label")] || element.getAttribute("aria-label")
+    }));
+
+    function setCoreLanguage(language, save = true) {
+      const lang = language === "en" ? "en" : "lt";
+      document.documentElement.lang = lang;
+      coreTextNodes.forEach(({ node, lt, en }) => { node.nodeValue = lang === "en" ? en : lt; });
+      coreAriaNodes.forEach(({ element, lt, en }) => element.setAttribute("aria-label", lang === "en" ? en : lt));
+      document.title = coreMeta[lang].title;
+      document.querySelector('meta[name="description"]').setAttribute("content", coreMeta[lang].description);
+      document.querySelector('meta[property="og:title"]').setAttribute("content", coreMeta[lang].title);
+      document.querySelector('meta[property="og:description"]').setAttribute("content", coreMeta[lang].og);
+      document.getElementById("lang-lt").setAttribute("aria-pressed", String(lang === "lt"));
+      document.getElementById("lang-en").setAttribute("aria-pressed", String(lang === "en"));
+      if (save) {
+        try {
+          document.cookie = "auks-language=" + lang + "; Domain=.aukss.eu; Path=/; Max-Age=31536000; SameSite=Lax; Secure";
+        } catch (_) {}
+      }
+    }
+
+    document.getElementById("lang-lt").addEventListener("click", () => setCoreLanguage("lt"));
+    document.getElementById("lang-en").addEventListener("click", () => setCoreLanguage("en"));
+
+    let coreLanguage = "lt";
+    try {
+      const match = document.cookie.match(/(?:^|; )auks-language=(lt|en)/);
+      if (match && match[1] === "en") coreLanguage = "en";
+    } catch (_) {}
+    setCoreLanguage(coreLanguage, false);
+  </script>
+</body>
+</html>
